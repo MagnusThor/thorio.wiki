@@ -1,4 +1,4 @@
-A ThorIO.Controller is an endpoint that the client(s) can connect to using it's alias ( see client ). The controller object must implement the following public properties to be able to function as a thor-io controller (endpoint ) as well as a constructor function described below.  Such a function can be written like this.
+A [ThorIO.Controller](https://github.com/MagnusThor/thorio/wiki/Controller) is an endpoint that the client(s) can connect to using it's alias ( see client ). The controller object must implement the following public properties to be able to function as a thor-io controller (endpoint ) as well as a constructor function described below.  Such a function can be written like this.
 
     var ExampleController = (function() {
 
