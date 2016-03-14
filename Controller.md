@@ -10,4 +10,100 @@ A ThorIO.Controller is an endpoint that the client(s) can connect to using it's 
     })();
     
 When you provide your controller(s) using the `ThorIO.Engine(Array<ThorIO.Controller>)` each controller provided will be extended with a set of "extension methods". These methods consist of function able to invoke methods on the client side.
+  
+## .getConnections(controller:String): Array<ThorIO.Connection>
+
+TBD
+
+
+When a controller is registred on the `ThorIO.Engine`, each controller will be extended with the following "extension methods". Theese methods is used to call/invoke methods on the callee, all clients or a subset of clients using an expression,
+
+## .invoke(data:Object,topic:string,controller:string) : void
+
+Invokes/calls a method in the client for the callee.
+
+###example (snippet)
+
+Where the ThorIO.controller of yours is `fooController`. 
+
+	 // send a message to the callee on 'foo'
+
+     fooController.prototype.say = function (data, controller, topic) {
+
+        this.invoke({ what: data.what, age: this.age }, "sayresult", "foo");
+
+    };
+
+When method "say" is called,the controller ("foo") will send and invoke a method on the callee client named "sayresult" and pass the object `{ what: data.what, age: this.age }`.
+
+Our client (using the XSockets.NET JavaScript API ) would then have a method such as follows defined :
+
+      foo.sayResult = function(data){
+			console.log(data)
+	  };
+    
+## .invokeToAll(data:Object,topic:string,controller:string) : void
+
+The difference between `invokeTo` and `invoke` is that the controller will invoke the specified
+method on all connected clients, sends and invokes to all connected to the specified controller in other words.
+
+    // send a message to all clients connected to 'foo'
+
+    fooController.prototype.all = function(data,controller,topic) {
+        this.invokeToAll({ what: data.what, age: this.age }, "sayResult", "foo");
+    };
+
+
+Our client (using the XSockets.NET JavaScript API ) would then have a method such as follows defined :
+
+      foo.sayResult = function(data){
+			console.log(data)
+	  };
+
+
+Note: the `topic` could of course be diffrent from `sayResult`
+
+## .invokeTo(expression:Function data:Object,topic:string,controller:string) : void
+
+`invokeTo` is a power full method, to target specific clients connected to a contoller.  As you can create an expression (filter) based on each clients sertian state.
+
+If the controller '`fooController`' has an property ( `Number` ) named age, this property ocourse can be modified from the client by call/invoke a method such as;
+
+    fooController.prototype.setAge = function(message)
+     {
+       this.age = message.age;
+     }
+
+
+
+Where our `controller` uses the `invokeTo` extension ( method ) to  pass a filter such as `expression` below to target a client (connection) with a specific state.
+
+
+       fooController.prototype.sayto = function (data, controller, topic) {
+
+        var expression = function(pre) {
+            return pre.foo.age >= 10;
+        };
+
+		// will just pass the message to clients fulfilling the critera of having an age >= to 10 
+
+        this.invokeTo(expression,
+            { what: data.what, age: this.age }, "say", this.alias);
+		}
+
+  
+## .getConnections(controller:String): Array<ThorIO.Connection>
+
+TBD
+
+## .findBy(expression:function): Array<ThorIO.Controller>
+
+TBD
+
+
+
+
+
+
+
 
