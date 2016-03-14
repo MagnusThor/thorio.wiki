@@ -82,10 +82,12 @@ Where our `controller` uses the `invokeTo` extension ( method ) to  pass a filte
        fooController.prototype.sayto = function (data, controller, topic) {
 
         var expression = function(pre) {
+            // where pre is each client , and foo is the controller..
             return pre.foo.age >= 10;
         };
 
-		// will just pass the message to clients fulfilling the critera of having an age >= to 10 
+       // will just pass the message to clients fulfilling
+       // the citera of having an age >= to 10 
 
         this.invokeTo(expression,
             { what: data.what, age: this.age }, "say", this.alias);
