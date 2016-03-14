@@ -1,4 +1,4 @@
-#Client
+#ThorIOClient
 
 You will need a ThorIO.Client when connecting to a ThorIO.Engine ( server ) and  the ThorIO.Controller's your provided/registred.
 
@@ -7,7 +7,7 @@ You will need a ThorIO.Client when connecting to a ThorIO.Engine ( server ) and 
        <script src=".thorio.client.latest.min.js"></script>
 
 
-##ThorIOClient.Factory(url:string,Array(string)): ThorIO.Client
+##.Factory(url:string,Array(string)): ThorIO.Client
 
 To connect to a ThorIO.Engine create a client using the .Factory 
 
