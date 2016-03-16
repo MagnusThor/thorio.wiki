@@ -25,7 +25,8 @@ If implemented, onopen will be fired when a client created a ThorIO.Channel to t
 Where exampleController is the controller implementation of yours;
 
     exampleController.prototype.onopen = function (timestamp){     
-        this.invoke({ message: "onopen fired on foo", created: timestamp.toString(), age: this.age }, "say", this.alias);
+        this.invoke({ message: "onopen fired on foo", created: timestamp.toString(),
+        age: this.age }, "say", this.alias);
     },
 
 ## .onclose(timestamp:Date) 
