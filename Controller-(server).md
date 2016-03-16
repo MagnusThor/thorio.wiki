@@ -10,19 +10,47 @@ A ThorIO.Controller is an _endpoint_ that the client(s) can connect to using it'
     })();
     
 When you provide your controller(s) using the `ThorIO.Engine(Array<ThorIO.Controller>)` each controller provided will be extended with a set of "extension methods". These methods consist of function able to invoke methods on the client side.
+
+When a controller is registred on the `ThorIO.Engine`, each controller will be extended with the following "extensions"  Theese methods is used to call/invoke methods on the callee, all clients or a subset of clients using an expression.
+
+See full example below in the page
+
+
+##Events
+
+## .onopen(timestamp:Date)
+
+If implemented, onopen will be fired when a client created a ThorIO.Channel to the controller.
+
+Where exampleController is the controller implementation of yours;
+
+    exampleController.prototype.onopen = function (timestamp){     
+        this.invoke({ message: "onopen fired on foo", created: timestamp.toString(), age: this.age }, "say", this.alias);
+    },
+
+## .onclose(timestamp:Date) 
+
+If implemented, onopen will be fired when a client created a ThorIO.Channel to the controller.
+
+Where fooController is the controller implementation of yours;
+
+    exampleController.prototype.onclose = function (timestamp){
+        this.invoke({ message: "onclose fired on foo", created: timestamp.toString()
+        , age: this.age }, "say", this.alias);
+    },
+
+##Methods
   
-## .getConnections(controller:String): Array<ThorIO.Connection>
+## .close()
 
-TBD
+Close a connection to the controller. When close is called the client will be notified ( onclose will be fired on the ThorIO.Channel for the actual controller )
 
 
-When a controller is registred on the `ThorIO.Engine`, each controller will be extended with the following "extension methods". Theese methods is used to call/invoke methods on the callee, all clients or a subset of clients using an expression,
 
-## .invoke(data:Object,topic:string,controller:string) : void
+### .invoke(data:Object,topic:string,controller:string) : void
 
 Invokes/calls a method in the client for the callee.
 
-###example (snippet)
 
 Where the ThorIO.controller of yours is `fooController`. 
 
@@ -42,7 +70,7 @@ Our client (using the XSockets.NET JavaScript API ) would then have a method suc
 			console.log(data)
 	  };
     
-## .invokeToAll(data:Object,topic:string,controller:string) : void
+### .invokeToAll(data:Object,topic:string,controller:string) : void
 
 The difference between `invokeTo` and `invoke` is that the controller will invoke the specified
 method on all connected clients, sends and invokes to all connected to the specified controller in other words.
@@ -63,7 +91,7 @@ Our client (using the XSockets.NET JavaScript API ) would then have a method suc
 
 Note: the `topic` could of course be diffrent from `sayResult`
 
-## .invokeTo(expression:Function data:Object,topic:string,controller:string) : void
+### .invokeTo(expression:Function data:Object,topic:string,controller:string) : void
 
 `invokeTo` is a power full method, to target specific clients connected to a contoller.  As you can create an expression (filter) based on each clients sertian state.
 
@@ -94,18 +122,70 @@ Where our `controller` uses the `invokeTo` extension ( method ) to  pass a filte
 		}
 
   
-## .getConnections(controller:String): Array<ThorIO.Connection>
+### .getConnections(controller:String): Array<ThorIO.Connection>
 
 TBD
 
-## .findBy(expression:function): Array<ThorIO.Controller>
+### .findBy(expression:function): Array<ThorIO.Controller>
 
 TBD
 
 
+##Example
+
+Below is a full controller example
 
 
-
-
+    var FooController = (function() {
+		var fooController = function(client) {
+				this.alias = "foo"; // mandatory member
+				this.client = client; // mandatory member
+				this.age = 1;
+			}
+			// optional memmber
+		fooController.prototype.onclose = function(timestamp) {
+				this.invoke({
+					message: "onclose fired on foo",
+					created: timestamp.toString(),
+					age: this.age
+				}, "say", this.alias);
+			},
+			// optional memmber
+			fooController.prototype.onopen = function(timestamp) {
+				this.invoke({
+					message: "onopen fired on foo",
+					created: timestamp.toString(),
+					age: this.age
+				}, "say", this.alias);
+			},
+			// send a message to all clients connected to foo
+			fooController.prototype.all = function(data, controller, topic) {
+				this.invokeToAll({
+					message: data.message,
+					created: data.created,
+					age: this.age
+				}, "say", this.alias);
+			};
+		// send a message to callee  
+		fooController.prototype.say = function(data, controller, topic) {
+			this.invoke({
+				message: data.message,
+				created: data.created,
+				age: this.age
+			}, "say", this.alias);
+		};
+		// send to all clients with an .age greater or equal to 10
+		fooController.prototype.sayTo = function(data, controller, topic) {
+			var expression = function(pre) {
+				return pre.foo.age >= 10;
+			};
+			this.invokeTo(expression, {
+				message: data.message,
+				created: data.created,
+				age: this.age
+			}, "say", this.alias);
+		}
+		return fooController;
+    })();
 
 
