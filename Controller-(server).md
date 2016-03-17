@@ -1,12 +1,22 @@
 A ThorIO.Controller is an _endpoint_ that the client(s) can connect to using it's alias ( see client ). The controller object must implement the following public properties to be able to function as a thor-io controller (endpoint ) as well as a constructor function described below.  Such a function can be written like this.
 
     var ExampleController = (function() {
+	
+	    var exampleController = function (client) {
+	    		this.alias = "example";// mandatory member
+	    		this.client = client; // mandatory member
+	    }	
+	    // optional member
+	    exampleController.prototype.onopen = function(timestamp) {
+	    }
+	
+	    // optional member
+	    exampleController.prototype.onclose = function(timestamp) {
+	    }
+	
+	
+	    return exampleController;
 
-    	var exampleController = function (client) {
-    		this.alias = "example";// mandatory member
-    		this.client = client; // mandatory member
-    }	
-    return exampleController;
     })();
     
 When you provide your controller(s) using the `ThorIO.Engine(Array<ThorIO.Controller>)` each controller provided will be extended with a set of "extension methods". These methods consist of function able to invoke methods on the client side.
@@ -45,7 +55,6 @@ Where fooController is the controller implementation of yours;
 ## .close()
 
 Close a connection to the controller. When close is called the client will be notified ( onclose will be fired on the ThorIO.Channel for the actual controller )
-
 
 
 ### .invoke(data:Object,topic:string,controller:string) : void
@@ -120,21 +129,73 @@ Where our `controller` uses the `invokeTo` extension ( method ) to  pass a filte
 
         this.invokeTo(expression,
             { what: data.what, age: this.age }, "say", this.alias);
+
 		}
+
+
+### .publish(data:Object,topic:string,controller:string): void
+
+Publish a message to the callee,  the message will only be send if the current client has created a subscription ( see channels )
+
+
+      fooController.prototype.sendStuff = function(message) {
+
+           this.publish({ say: "hello world!" }, "bar", this.alias);
+
+      }
+
+In this case the client have to cretate a subscription for "bar" , if no subscription exists, the message will not be delivered.
+
+### .publishToAll(data:Object,topic:string,controller:string): void
+
+Publish a message to all connected clients subscribing to the topic.
+
+      fooController.prototype.sendStuff = function(message) {
+
+           this.publish({ say: "hello world!" }, "bar", this.alias);
+
+      }
+
+In this case the client(s) have to cretate a subscription for "bar" , if no subscription exists, the message will not be delivered.
+
+
+### .publishTo(expression:Function,data:Object,topic:string,controller:string): void
+
+Publish a message to all connected clients subscribing to the topic and filtered by the expression.
+
+      fooController.prototype.sendStuff = function(message) {
+
+            var expression = function(pre) {
+           		 // where pre is each client , and foo is the controller..
+            	 return pre.foo.age >= 10;
+            };
+
+       		// will just pass the message to clients fulfilling
+       		// the citera of having an age >= to 10 
+
+        	this.publishTo(expression,
+            	{ what: message.what, age: this.age 
+
+      }
+
+In this case the client(s) have to cretate a subscription for "bar" and match the expression/criteria otherwise no message will be sent
 
   
 ### .getConnections(controller:String): Array<ThorIO.Connection>
 
-TBD
+get all clients (connections ) on the specified controller
+
+    var allConnections = this.getConnections("foo")
 
 ### .findBy(expression:function): Array<ThorIO.Controller>
 
 TBD
 
 
+
 ##Example
 
-Below is a full controller example
+Below is a full controller example ( using RPC )
 
 
     var FooController = (function() {
@@ -151,7 +212,7 @@ Below is a full controller example
 					age: this.age
 				}, "say", this.alias);
 			},
-			// optional memmber
+			// optional member
 			fooController.prototype.onopen = function(timestamp) {
 				this.invoke({
 					message: "onopen fired on foo",
