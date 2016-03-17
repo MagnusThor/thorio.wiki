@@ -1,6 +1,6 @@
 ##ThorIOClient
 
-You will need a ThorIO.Client when connecting to a ThorIO.Engine ( server ) and  the ThorIO.Controller's your provided/registred.  
+You will need a ThorIO.Client when connecting to a ThorIO.Engine ( server ) and  the ThorIO.Controller's your provided/registred.   The client is simple itself, it just opens the connection to the endpoints, and controllers. Channels is the thing to have a closer look at.
 
  Just reference / install  the JavaScript API 
 
@@ -18,11 +18,11 @@ The array of controllers corresponds to the alias defined on the Thor.IO.Control
 
 ##Events
 
-###.onopen(a:ThorIO.Channel,b:ThorIO.Channel) : Event
+###.onopen(a:ThorIO.Channel,b:ThorIO.Channel) 
 
-When the connection to the enpoint specified (using .Factory ) is established ( ready ) the `onopen` event will fire and pass 1-n many ThorIO.Channels.
+When the connection to the enpoint specified (using .Factory ) is established the `onopen` event will fire and pass 1-n many ThorIO.Channels based on the Controllers specified.  
  
-> 
+
 > A ThorIO.Channel instance must not be mixed up with Controller (server ). 
 
   
@@ -36,13 +36,23 @@ When the connection to the enpoint specified (using .Factory ) is established ( 
 
 	}
 
+
 The ThorIO.Channels is a key feature that you need to study. See Channels
+
+### .onclose(event:Event) 
+
+Fires when the client's to the endpoint disconnects.
+
+    client.onclose = function () {
+  		 // do-op
+    };
+
 
 ##Methods
 
 ###.getChannel(alias:string) : ThorIO.Channel
 
-To get a Channel registred on a client
+To get a channel registred on a client
 
 ### .removeController(alias:string):void
 
@@ -50,4 +60,9 @@ Removes the channel registred.
 
 ###. close() : void
 
-Close the clien connection. 
+Close the client connection to the enpoint. Will close all ThorIO.Channels created. 
+
+
+### .reconnect()
+
+TBD
