@@ -4,7 +4,9 @@ You will need a ThorIO.Client when connecting to a ThorIO.Engine ( server ) and 
 
  Just reference / install  the JavaScript API 
 
-       <script src=".thorio.client.latest.min.js"></script>
+       <script src="//rawgit.com/MagnusThor/thorio.client/master/src/thorio.client.latest.js"></script>
+
+The source code of the thor.io client can be found in the Git repo https://github.com/MagnusThor/thorio.client
 
 
 ##.Factory(url:string,controllers:Array(string)): ThorIO.Client
