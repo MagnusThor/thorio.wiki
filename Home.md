@@ -5,4 +5,4 @@ _Magnus Thor_
 
 ***
 
-Working on adding a set of examples,  until then you can have a look at a very simple and ugly example found at http://thorio.azurewebsites.net/examples/client/index.html/
+Working on adding a set of examples,  until then you can have a look at a very simple and ugly example found at http://thorio.azurewebsites.net/examples/client/index.html
