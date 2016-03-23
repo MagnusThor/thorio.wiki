@@ -1,6 +1,6 @@
 ##ThorIOClient
 
-You will need a ThorIO.Client when connecting to a ThorIO.Engine ( server ) and  the ThorIO.Controller's your provided/registred.   The client is simple itself, it just opens the connection to the endpoints, and controllers. Channels is the thing to have a closer look at.
+You will need a ThorIO.Client when connecting to a ThorIO.Engine ( server ) and  the ThorIO.Controller's your provided/registered.   The client is simple itself, it just opens the connection to the endpoints, and controllers. Channels is the thing to have a closer look at.  This client is a WebSocket Client , if you want to connect just just a `socket ` you will need to use the raw socket client https://github.com/MagnusThor/thorio/wiki/Client-(Raw)
 
  Just reference / install  the JavaScript API 
 
