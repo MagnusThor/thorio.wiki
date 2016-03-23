@@ -92,6 +92,9 @@ In this case the .age property of the contoller will be set to 11.
 
 This example creates a client that connects to an endpoint in localhost port 4502, it adds a listener for `say` , and invokes the `sayTo` method on the "foo" Channel (Controller). It also sets the property age to 11.
 
+You should also look at the following page, this page shows up to set up a TCPServer (endpoint ) https://github.com/MagnusThor/thorio/wiki/Engine.TCPServer-(Server)
+
+
     var thorIO = require("thorio-tcpclient");
 
     var client = new thorIO.TcpClient("localhost","4502", "foo");
@@ -115,6 +118,5 @@ This example creates a client that connects to an endpoint in localhost port 450
     };
 
    ... 
-
 
 
