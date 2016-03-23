@@ -18,9 +18,9 @@ The ThorIO.TCPClient can be downloaded from the following repo - https://github.
 
 ##Using the ThorIO.TCPClient
 
-###ThorIO.TCPClient(hostname:string,port:Number,channel:string): ThorIO.TCPClient
+####ThorIO.TCPClient(host:string,port:Number,channel:string)
 
-To create a new client and connect to a Controller / Channel 
+To create a new client and connect to a Controller / Channel create a new client using;
 
     var thorIO = require("thorio-tcpclient");
     ...
