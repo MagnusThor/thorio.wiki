@@ -1,6 +1,8 @@
 ##Introduction
 
-TBD
+You will need a ThorIO.TCPClient`` when connecting to a ThorIO.Engine and the ThorIO.Controller's your provided/registered.  The `ThorIO.TCPClient` requires you to set up a Engine.TCPServer, an additional endpoint in the Engine that supports raw socket connections. Look at the following page https://github.com/MagnusThor/thorio/wiki/Engine.TCPServer-(Server) it contains information how to set up a TCPServer on the Engine.   
+
+Note , if your environment supports Websockets use the `WebSocket `client https://github.com/MagnusThor/thorio/wiki/Client-(WebSocket)
 
 ##Installation
 
@@ -116,7 +118,4 @@ You should also look at the following page, this page shows up to set up a TCPSe
         });
     }, 4000);
     };
-
-   ... 
-
 
