@@ -1,10 +1,13 @@
-Set up a host/server using ThorIO.Engine on node.js express and express-ws.
+##Introduction
 
-        var ThorIO = require("./thor-io.js").ThorIO;
+TBD
+
 
 ##Thor.IO.Engine
 
-Create a new thor-io engine.  
+
+Create a new Engine that enables you to connect using a the WebSocket client - https://github.com/MagnusThor/thorio/wiki/Client-(WebSocket)    
+
 
      ThorIO.Engine(Array<ThorIO.Controller>) : ThorIO.Engine;
 
@@ -27,7 +30,7 @@ using express-ws where the engine instance is name `thorIO`
 
 ###server.js (using express & express-ws )
 
-Set up a thor-io engine using express on port 1337.  The example also shows how to create a ThorIO.Controller ( see FooController in the code example)
+Set up a thorio engine endpoint for websocket connections using express on port 1337.  The example also shows how to create a ThorIO.Controller ( see FooController in the code example)
 
 
     var express = require("express"); app = express();
@@ -71,3 +74,7 @@ Set up a thor-io engine using express on port 1337.  The example also shows how 
 	});
 
     app.listen(process.env.port || 1337);
+
+## Non WebSocket clients
+
+If you need to connect a device that dont support the WebSockets protocol , you must add additinal endpoints using the TCPServer described here https://github.com/MagnusThor/thorio/wiki/Engine.TCPServer-(Server)
