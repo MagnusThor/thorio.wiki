@@ -1,6 +1,6 @@
 ##ThorIOClient
 
-You will need a ThorIO.Client when connecting to a ThorIO.Engine ( server ) and  the ThorIO.Controller's your provided/registered.   The client is simple itself, it just opens the connection to the endpoints, and controllers. Channels is the thing to have a closer look at.  This client is a WebSocket Client , if you want to connect just just a `socket ` you will need to use the raw socket client https://github.com/MagnusThor/thorio/wiki/Client-(Raw)
+You will need a ThorIO.Client when connecting to a ThorIO.Engine (server) and the ThorIO.Controllers you have provided/registered.   The client is simple in itself. It just opens the connection to the endpoints and controllers. Channels are the things to have a closer look at. This client is a WebSocket Client. If you want to connect just a `socket `, you will need to use the raw socket client https://github.com/MagnusThor/thorio/wiki/Client-(Raw)
 
  Just reference / install  the JavaScript API 
 
@@ -12,21 +12,21 @@ The source code of the thor.io client can be found in the Git repo https://githu
 
 ##.Factory(url:string,controllers:Array(string)): ThorIO.Client
 
-To connect to a ThorIO.Engine you need to create a client using the .Factory 
+To connect to a ThorIO.Engine you need to create a client using the `.Factory` 
 
     var client = ThorIOClient.Factory("ws://localhost:1337", ["foo"]);
 
-The array of controllers corresponds to the alias defined on the Thor.IO.Controllers registred at the server side ( see Engine & Controller ).  Each controllers (alias) must correspond to the alias if the Controller.
+The array of controllers corresponds to the alias defined on the Thor.IO.Controllers registered at the server side ( see Engine & Controller ).  Each controller (alias) must correspond to the alias of the Controller.
 
 
 ##Events
 
 ###.onopen(a:ThorIO.Channel,b:ThorIO.Channel) 
 
-When the connection to the enpoint specified (using .Factory ) is established the `onopen` event will fire and pass 1-n many ThorIO.Channels based on the Controllers specified.  
+When the connection to the endpoint specified (using `.Factory`) is established, the `onopen` event will fire and pass 1-n ThorIO.Channels based on the Controllers specified.  
  
 
-> A ThorIO.Channel instance must not be mixed up with Controller (server ). 
+> A ThorIO.Channel instance must not be mixed up with a Controller (server). 
 
   
      client = new ThorIOClient.Factory("ws://localhost:1337", ["foo","bar"]);
@@ -40,11 +40,11 @@ When the connection to the enpoint specified (using .Factory ) is established th
 	}
 
 
-The ThorIO.Channels is a key feature that you need to study. See Channels
+The ThorIO.Channels are a key feature that you need to study. See Channels
 
 ### .onclose(event:Event) 
 
-Fires when the client's to the endpoint disconnects.
+This fires when the client's connection to the endpoint disconnects.
 
     client.onclose = function () {
   		 // do-op
@@ -55,15 +55,15 @@ Fires when the client's to the endpoint disconnects.
 
 ###.getChannel(alias:string) : ThorIO.Channel
 
-To get a channel registred on a client
+To get a channel registered on a client
 
 ### .removeController(alias:string):void
 
-Removes the channel registred.
+This removes the registered channel.
 
 ###. close() : void
 
-Close the client connection to the enpoint. Will close all ThorIO.Channels created. 
+This closes the client connection to the endpoint. Will close all ThorIO.Channels created. 
 
 
 ### .reconnect()
