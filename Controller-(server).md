@@ -1,4 +1,4 @@
-A ThorIO.Controller is an _endpoint_ that the client(s) can connect to using it's alias ( see client ). The controller object must implement the following public properties to be able to function as a thor-io controller (endpoint ) as well as a constructor function described below.  Such a function can be written like this.
+A ThorIO.Controller is an _endpoint_ that the client(s) can connect to using its alias (see client). The controller object must implement the following public properties to be able to function as a thor-io controller (endpoint) as well as a constructor function described below.  Such a function can be written like this:
 
     var ExampleController = (function() {
 	
@@ -19,20 +19,20 @@ A ThorIO.Controller is an _endpoint_ that the client(s) can connect to using it'
 
     })();
     
-When you provide your controller(s) using the `ThorIO.Engine(Array<ThorIO.Controller>)` each controller provided will be extended with a set of "extension methods". These methods consist of functions which are able to invoke methods on the client side.
+When you provide your controller(s) using the `ThorIO.Engine(Array<ThorIO.Controller>)`, each controller provided will be extended with a set of "extension methods". These methods consist of functions which are able to invoke methods on the client side.
 
 When a controller is registered on the `ThorIO.Engine`, each controller will be extended with the following "extensions".  These methods are used to call/invoke methods on the callee, all clients or a subset of clients using an expression.
 
-See full example below in the page
+See full example below.
 
 
 ##Events
 
 ## .onopen(timestamp:Date)
 
-If implemented, onopen will be fired when a client creates a ThorIO.Channel to the controller.
+If implemented, `onopen` will be fired when a client creates a ThorIO.Channel to the controller.
 
-Where exampleController is the controller implementation of yours;
+Where `exampleController` is the controller implementation of yours:
 
     exampleController.prototype.onopen = function (timestamp){     
         this.invoke({ message: "onopen fired on foo", created: timestamp.toString(),
@@ -41,9 +41,9 @@ Where exampleController is the controller implementation of yours;
 
 ## .onclose(timestamp:Date) 
 
-If implemented, onclose will be fired when a client creates a ThorIO.Channel to the controller.
+If implemented, `onClose` will be fired when a client creates a ThorIO.Channel to the controller.
 
-Where fooController is the controller implementation of yours;
+Where `fooController` is the controller implementation of your own controller implementation:
 
     exampleController.prototype.onclose = function (timestamp){
         this.invoke({ message: "onclose fired on foo", created: timestamp.toString()
@@ -54,7 +54,7 @@ Where fooController is the controller implementation of yours;
   
 ## .close()
 
-Close a connection to the controller. When close is called the client will be notified ( onclose will be fired on the ThorIO.Channel for the actual controller )
+This closes a connection to the controller. When `.close()` is called, the client will be notified (`onclose` will be fired on the ThorIO.Channel for the actual controller)
 
 
 ### .invoke(data:Object,topic:string,controller:string) : void
@@ -72,7 +72,7 @@ Where the ThorIO.controller of yours is `fooController`.
 
     };
 
-When method "say" is called, the controller ("foo") will send and invoke a method on the callee client named "sayresult" and pass the object `{ what: data.what, age: this.age }`.
+When method `say` is called, the controller ("foo") will send and invoke a method on the callee client named `sayresult` and pass the object `{ what: data.what, age: this.age }`.
 
 Our client would then have a method such as the following defined :
 
@@ -83,7 +83,7 @@ Our client would then have a method such as the following defined :
 ### .invokeToAll(data:Object,topic:string,controller:string) : void
 
 The difference between `invokeTo` and `invoke` is that the controller will invoke the specified
-method on all connected clients, sends and invokes to all connected to the specified controller, in other words.
+method on all connected clients - in other words, send and invoke to all connected to the specified controller.
 
     // send a message to all clients connected to 'foo'
 
@@ -103,9 +103,9 @@ Note: the `topic` could of course be different from `sayResult`
 
 ### .invokeTo(expression:Function data:Object,topic:string,controller:string) : void
 
-`invokeTo` is a powerful method, to target specific clients connected to a controller as you can create an expression (filter) based on each clients specific state.
+`invokeTo` is a powerful method used in order to target specific clients connected to a controller as you can create an expression (filter) based on each client's specific state.
 
-If the controller '`fooController`' has a property ( `Number` ) such as age, this property of course can be modified from the client by a call/invoke method such as;
+If the controller '`fooController`' has a property (`Number`) such as age, this property of course can be modified from the client by a call/invoke method such as:
 
     fooController.prototype.setAge = function(message)
      {
@@ -114,7 +114,7 @@ If the controller '`fooController`' has a property ( `Number` ) such as age, thi
 
 
 
-Where our `controller` uses the `invokeTo` extension ( method ) to  pass a filter, such as the `expression` below, to target a client (connection) with a specific state.
+Where our `controller` uses the `invokeTo` extension ( method ) to  pass a filter, such as the `expression` below, to target a client (connection) with a specific state:
 
 
        fooController.prototype.sayto = function (data, controller, topic) {
@@ -135,7 +135,7 @@ Where our `controller` uses the `invokeTo` extension ( method ) to  pass a filte
 
 ### .publish(data:Object,topic:string,controller:string): void
 
-Publish a message to the callee,  the message will only be sent if the current client has created a subscription ( see channels )
+Publish a message to the callee. The message will only be sent if the current client has created a subscription ( see channels )
 
 
       fooController.prototype.sendStuff = function(message) {
@@ -144,7 +144,7 @@ Publish a message to the callee,  the message will only be sent if the current c
 
       }
 
-In this case the client has to create a subscription for "bar". If no subscription exists, the message will not be delivered.
+In this case the client has to create a subscription for `bar`. If no subscription exists, the message will not be delivered.
 
 ### .publishToAll(data:Object,topic:string,controller:string): void
 
@@ -156,12 +156,12 @@ Publish a message to all connected clients subscribing to the topic.
 
       }
 
-In this case the client(s) have to create a subscription for "bar". If no subscription exists, the message will not be delivered.
+In this case the client(s) have to create a subscription for `bar`. If no subscription exists, the message will not be delivered.
 
 
 ### .publishTo(expression:Function,data:Object,topic:string,controller:string): void
 
-Publish a message to all connected clients who have subscribed to the topic and filtered by the expression.
+Publish a message to all connected clients who have subscribed to the topic and are filtered by the expression.
 
       fooController.prototype.sendStuff = function(message) {
 
@@ -178,12 +178,12 @@ Publish a message to all connected clients who have subscribed to the topic and 
 
       }
 
-In this case the client(s) have to create a subscription for "bar" and match the expression/criteria. Otherwise no message will be sent
+In this case the client(s) have to create a subscription for `bar` and match the expression/criteria. Otherwise no message will be sent.
 
   
 ### .getConnections(controller:String): Array<ThorIO.Connection>
 
-get all clients (connections ) on the specified controller
+get all clients (connections) on the specified controller
 
     var allConnections = this.getConnections("foo")
 
@@ -195,7 +195,7 @@ TBD
 
 ##Example
 
-Below is a full controller example ( using RPC )
+Below is a full controller example (using RPC)
 
 
     var FooController = (function() {
