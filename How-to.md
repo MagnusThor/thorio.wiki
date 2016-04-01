@@ -66,19 +66,19 @@ Let's say that our `sendMessage` method above, the method that we added above to
 
 	 });
 
-When a messages hits the sendMessage method, we just forward it onto a new topic "`gotMessage`" 
+When a messages hits the `sendMessage` method, we just forward it onto a new topic `gotMessage`
 
 So, our client then needs a listener for `gotMessage` 
 
 
       firstController.on("gotMessage", function(message) {
-				// got a message (object) that say's  
+				// got a message (object) that says  
                // {name:"John Doe", age:45,gender:male}  
 	  });      
 
 ## How to send back a message to the callee.
 
-Let us continue to use the sendMessage method we created , and say that we want to pass a message back to the callee, then the callee is the client invoking the method.
+Let us continue to use the `sendMessage` method we created , and say that we want to pass a message back to the callee, then the callee is the client invoking the method.
 
       firstController.prototype.sendMessage = function(message){
 
@@ -98,9 +98,9 @@ As you can see, we added another statement `.invoke`. This method sends *only* t
 
 ##How to target one or more users.
 
-The most efficient way to filter & target clients is to use the concept of state. State is based on properties on the controller that the Engine evaluates when sending messages.   By using the .invokeTo method and 1-n properties you can filter who to send the particular message to. Let's say that our controller has a property named `age`. Let's go back to our controller first.
+The most efficient way to filter & target clients is to use the concept of state. State is based on properties on the controller that the Engine evaluates when sending messages.   By using the `invokeTo` method and 1-n properties you can filter who to send the particular message to. Let's say that our controller has a property named `age`. Let's go back to our controller first.
 
-We add a property .age to our constructor function as follows:
+We add a property `age` to our constructor function as follows:
 
         var firstController = function (client) {
 
@@ -112,7 +112,7 @@ We add a property .age to our constructor function as follows:
 	     };
 
 
-Let's add another method to our controller named `sendMessageTo`. We will need an expression that filters out our "targets". Let's say that we just want to target clients that have an age greater than ( `age > 10` )
+Let's add another method to our controller named `sendMessageTo`. We will need an expression that filters out our "targets". Let's say that we just want to target clients that have an age greater than 10 `age > 10`
 
     firstController.prototype.sendMessageTo = function(message){
 	
@@ -134,11 +134,11 @@ As shown above, the expression used to target ( filter ) one or more users relie
 					return pre["first"].age > 10;
 	   });
 
-Also, the constructor function of our controller sets the age to 1 ( se above )
+Also, the constructor function of our controller sets the age to 1 ( see above )
 
      this.age = 1; // 
 
-So, how do we modify this property?  There are two options. One is that you create a method i.e.  setAge such as:
+So, how do we modify this property?  There are two options. One is that you create a method i.e.`setAge` such as:
 
      firstController.prototype.setAge = function(message) {
 			this.age = message.age;
