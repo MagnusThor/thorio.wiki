@@ -11,7 +11,7 @@ To set up an a `ThorIO.TCPServer`
         thorIO.addConnection(socket);
      });
 
-This will set up an additional endpoint to your engine at port 4502; each connection will be added to the Engine(base) using the ```addConnection ```method.  
+This will set up an additional endpoint to your engine at port 4502. Each connection will be added to the Engine(base) using the ```addConnection ```method.  
 
 
 
