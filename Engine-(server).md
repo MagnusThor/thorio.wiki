@@ -6,7 +6,7 @@ TBD
 ##Thor.IO.Engine
 
 
-Create a new Engine that enables you to connect using a the WebSocket client - https://github.com/MagnusThor/thorio/wiki/Client-(WebSocket)    
+Create a new Engine that enables you to connect using the WebSocket client - https://github.com/MagnusThor/thorio/wiki/Client-(WebSocket)    
 
 
      ThorIO.Engine(Array<ThorIO.Controller>) : ThorIO.Engine;
@@ -15,14 +15,14 @@ Create a new Engine that enables you to connect using a the WebSocket client - h
 
     var thorIO = new ThorIO.Engine([{alias:"foo",instance: FooController}]);
 
-Provide an array of objects(controller) where the `instance` is the ThorIO.Controller ( see below ) of yours, the _alias_ is the common name for the controller.
+Provide an array of objects (controller) where the `instance` is the ThorIO.Controller (see below) of yours, the _alias_ is the common name for the controller.
 
     [{alias: string ,instance: ThorIO.Controller}]
 
 
 ## engine.addConnection(WebSocket)
 
-using express-ws where the engine instance is name `thorIO` 
+using `express-ws` where the engine instance is name `thorIO` 
 
     app.ws("/", function (ws, req) {
     	thorIO.addConnection(ws); // add the connection to the engine
@@ -30,7 +30,7 @@ using express-ws where the engine instance is name `thorIO`
 
 ###server.js (using express & express-ws )
 
-Set up a thorio engine endpoint for websocket connections using express on port 1337.  The example also shows how to create a ThorIO.Controller ( see FooController in the code example)
+Set up a thorio engine endpoint for websocket connections using express on port 1337.  The example also shows how to create a ThorIO.Controller (see `FooController` in the code example)
 
 
     var express = require("express"); app = express();
@@ -77,4 +77,4 @@ Set up a thorio engine endpoint for websocket connections using express on port 
 
 ## Non WebSocket clients
 
-If you need to connect a device that dont support the WebSockets protocol , you must add additinal endpoints using the TCPServer described here https://github.com/MagnusThor/thorio/wiki/Engine.TCPServer-(Server)
+If you need to connect a device that doesn't support the WebSockets protocol, you must add additional endpoints using the TCPServer described here https://github.com/MagnusThor/thorio/wiki/Engine.TCPServer-(Server)
