@@ -1,7 +1,4 @@
-#Guide - Controllers and more.
-
 This page contains samples of the main concept of thor.io. Hopefully they will bring some light to the subject.
-
 
 ##Start by creating a controller (base).
 
