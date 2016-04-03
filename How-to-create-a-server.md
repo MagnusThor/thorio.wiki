@@ -2,7 +2,7 @@
 
 (DRAFT)
 
-This guid shows how to set up a server/endpoint (Engine) on node.js and express
+This guide shows how to set up a server/endpoint (Engine) on node.js and express
 
 
 ##Dependencies 
@@ -68,6 +68,8 @@ My FooController look as follows;
      return fooController;
     })();
 
+
+You need to take a closer look into the concept of controllers , where a good start is to look this page https://github.com/MagnusThor/thorio/wiki/How-to-create-controllers.
  
 ###Add the express WebSocket client request  to the Engine
 
