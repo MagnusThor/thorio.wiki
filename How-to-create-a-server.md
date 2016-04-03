@@ -28,7 +28,9 @@ Install thor-io from the git repo using
     var express = require("express"); app = express();
     var ThorIO = require("thorio").ThorIO;  
 
-    var thorIO = new ThorIO.Engine(arrControllers);
+    // arrControllers described below
+
+    var thorIO = new ThorIO.Engine(arrControllers); 
 
     var expressWs = require("express-ws")(app);
 
@@ -48,22 +50,22 @@ Where `arrControllers` is an array of your `ThorIO.Controller` functions. Each c
 
 My FooController look as follows;  
 
-    MyControllers.FooController = (function () {
-	    var fooController = function (client) {
-	        this.alias = "foo"; // mandatory member
-	        this.client = client; // mandatory member
-	        this.age = 1;
-	    };
-
- 	    // send a message to all clients  
-       fooController.prototype.say = function (data, controller, topic) {
-     	this.invoke({ message: data.message, created: data.created, 
-                     age: this.age},
-					 "message", this.alias);
-       }; 
-	    
-        return fooController;
-
+    var FooController = (function () {
+     var fooController = function (client) {
+        this.alias = "foo";
+        this.client = client;
+        this.age = 1;
+     };
+     // send a message to all clients  
+     fooController.prototype.say = function (data, controller, topic) {
+         this.invoke({
+             message: data.message,
+             created: data.created,
+             age: this.age
+         },
+	 		"message", this.alias);
+     };
+     return fooController;
     })();
 
  
@@ -82,3 +84,43 @@ After setting up an instance ot the `Engine` and the example controller shown ab
 This will ensure that each WebSocket request made ( using a client)  to the our express app is registred to the `Engine`. 
 
 
+###Complete example
+
+When putting the pieced above together will end up with something that looks like this;
+
+    var express = require("express");
+    app = express();
+    var ThorIO = require("thorio").ThorIO;
+
+    var FooController = (function() {
+	var fooController = function(client) {
+		this.alias = "foo";
+		this.client = client;
+		this.age = 1;
+	};
+	// send a message to all clients  
+	fooController.prototype.say = function(data, controller, topic) {
+		this.invoke({
+				message: data.message,
+				created: data.created,
+				age: this.age
+			},
+			"message", this.alias);
+	};
+	return fooController;
+    })();
+
+    var arrControllers = [{
+	alias: "foo",
+	instance: FooController
+    }];
+
+	var thorIO = new ThorIO.Engine(arrControllers);
+	var expressWs = require("express-ws")(app);
+	app.use('/examples', express.static('examples'));
+	app.ws("/", function(ws, req) {
+		thorIO.addConnection(ws);
+	});
+	app.listen(1337);
+
+This server will host the Engine on port 1337 and give the clients access to one controller, FooController with an alias of "foo" 
