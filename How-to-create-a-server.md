@@ -2,7 +2,7 @@
 
 (DRAFT)
 
-This guide shows how to set up a server/endpoint (Engine) on node.js and express
+This guide shows you how to set up a server/endpoint (Engine) on node.js and express
 
 
 ##Dependencies 
@@ -17,7 +17,7 @@ Add the following dependencies to your package json file
 
 ##Install the Engine (thorio)
 
-Install thor-io from the git repo using
+Install thor-io from the git repo using:
 
     npm install https://github.com/MagnusThor/thorio.git#master
 
@@ -39,7 +39,7 @@ Install thor-io from the git repo using
 
 
 
-Where `arrControllers` is an array of your `ThorIO.Controller` functions. Each controller in the represented in the array as follows
+Where `arrControllers` is an array of your `ThorIO.Controller` functions, each controller is represented in the array as follows:
 
     [
 		{ alias: "myAlias", 
@@ -48,7 +48,7 @@ Where `arrControllers` is an array of your `ThorIO.Controller` functions. Each c
 	]
 
 
-My FooController look as follows;  
+My FooController looks as follows;  
 
     var FooController = (function () {
      var fooController = function (client) {
@@ -69,11 +69,11 @@ My FooController look as follows;
     })();
 
 
-You need to take a closer look into the concept of controllers , where a good start is to look this page https://github.com/MagnusThor/thorio/wiki/How-to-create-controllers.
+You need to take a closer look into the concept of controllers. A good start is to look at this page https://github.com/MagnusThor/thorio/wiki/How-to-create-controllers.
  
 ###Add the express WebSocket client request  to the Engine
 
-After setting up an instance ot the `Engine` and the example controller shown above we need to add a few lines of code to our server.js file
+After setting up an instance of the `Engine` and the example controller shown above we need to add a few lines of code to our server.js file
 
 
      app.ws("/", function (ws, req) {    
@@ -83,12 +83,12 @@ After setting up an instance ot the `Engine` and the example controller shown ab
     app.listen(process.env.port || 1337);
 
 
-This will ensure that each WebSocket request made ( using a client)  to the our express app is registred to the `Engine`. 
+This will ensure that each WebSocket request made (using a client) to our express app is registered to the `Engine`. 
 
 
 ###Complete example
 
-When putting the pieced above together will end up with something that looks like this;
+When putting the pieces above together, we will end up with something that looks like this:
 
     var express = require("express");
     app = express();
@@ -125,4 +125,4 @@ When putting the pieced above together will end up with something that looks lik
 	});
 	app.listen(1337);
 
-This server will host the Engine on port 1337 and give the clients access to one controller, FooController with an alias of "foo" 
+This server will host the Engine on port 1337 and give the clients access to one controller, FooController, with an alias of "foo".
